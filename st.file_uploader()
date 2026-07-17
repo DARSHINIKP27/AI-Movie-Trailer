@@ -1,0 +1,121 @@
+import os
+from pathlib import Path
+import tempfile
+
+import cv2
+import streamlit as st
+
+# ---------------------------------------------------------
+# Page Configuration
+# ---------------------------------------------------------
+
+st.set_page_config(
+    page_title="Upload Videos",
+    page_icon="🎬",
+    layout="wide"
+)
+
+st.title("🎬 Upload Videos")
+
+st.write("Upload one or more videos to begin creating your movie trailer.")
+
+# ---------------------------------------------------------
+# Upload Directory
+# ---------------------------------------------------------
+
+UPLOAD_DIR = Path("uploads")
+UPLOAD_DIR.mkdir(exist_ok=True)
+
+# ---------------------------------------------------------
+# Session State
+# ---------------------------------------------------------
+
+if "uploaded_videos" not in st.session_state:
+    st.session_state.uploaded_videos = []
+
+# ---------------------------------------------------------
+# File Uploader
+# ---------------------------------------------------------
+
+uploaded_files = st.file_uploader(
+    label="Choose Video Files",
+    type=[
+        "mp4",
+        "mov",
+        "avi",
+        "mkv",
+        "webm",
+        "mpeg"
+    ],
+    accept_multiple_files=True,
+    help="Supported formats: MP4, MOV, AVI, MKV, WEBM, MPEG"
+)
+
+# ---------------------------------------------------------
+# Process Uploads
+# ---------------------------------------------------------
+
+if uploaded_files:
+
+    st.success(f"{len(uploaded_files)} file(s) uploaded.")
+
+    st.divider()
+
+    for uploaded_file in uploaded_files:
+
+        save_path = UPLOAD_DIR / uploaded_file.name
+
+        with open(save_path, "wb") as f:
+            f.write(uploaded_file.getbuffer())
+
+        if str(save_path) not in st.session_state.uploaded_videos:
+            st.session_state.uploaded_videos.append(str(save_path))
+
+        file_size = save_path.stat().st_size / (1024 * 1024)
+
+        cap = cv2.VideoCapture(str(save_path))
+
+        fps = cap.get(cv2.CAP_PROP_FPS)
+
+        frame_count = cap.get(cv2.CAP_PROP_FRAME_COUNT)
+
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+        duration = frame_count / fps if fps > 0 else 0
+
+        cap.release()
+
+        col1, col2 = st.columns([2, 1])
+
+        with col1:
+
+            st.video(str(save_path))
+
+        with col2:
+
+            st.subheader(uploaded_file.name)
+
+            st.write(f"📁 Size : {file_size:.2f} MB")
+
+            st.write(f"⏱ Duration : {duration:.2f} sec")
+
+            st.write(f"🎞 FPS : {fps:.2f}")
+
+            st.write(f"📺 Resolution : {width} x {height}")
+
+        st.divider()
+
+# ---------------------------------------------------------
+# Session Information
+# ---------------------------------------------------------
+
+st.sidebar.header("Project")
+
+st.sidebar.metric(
+    "Uploaded Videos",
+    len(st.session_state.uploaded_videos)
+)
+
+if st.sidebar.button("Clear Upload

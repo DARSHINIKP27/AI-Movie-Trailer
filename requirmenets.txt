@@ -1,60 +1,60 @@
-streamlit>=1.37.0
+streamlit
 
 # Video Processing
-moviepy>=2.1.1
-opencv-python-headless>=4.10.0.84
-ffmpeg-python>=0.2.0
-imageio>=2.35.1
-imageio-ffmpeg>=0.5.1
+moviepy
+opencv-python-headless
+ffmpeg-python
+imageio
+imageio-ffmpeg
 
 # Image Processing
-Pillow>=10.4.0
+Pillow
 
 # Numerical Computing
-numpy>=2.1.0
+numpy
 
 # Audio Processing
-pydub>=0.25.1
-librosa>=0.10.2.post1
-soundfile>=0.12.1
+pydub
+librosa post1
+soundfile
 
 # AI Text-to-Speech
-gTTS>=2.5.3
-edge-tts>=6.1.17
+gTTS
+edge-tts
 
 # Speech-to-Text
 openai-whisper>=20240930
-faster-whisper>=1.1.0
+faster-whisper
 
 # Subtitle Processing
-srt>=3.5.3
-webvtt-py>=0.5.1
+srt
+webvtt-py
 
 # Video Metadata
-pymediainfo>=6.1.0
+pymediainfo
 
 # Progress Bars
-tqdm>=4.66.5
+tqdm
 
 # Plotting
-matplotlib>=3.9.2
+matplotlib
 
 # Data Handling
-pandas>=2.2.2
+pandas
 
 # Utilities
-requests>=2.32.3
-python-dotenv>=1.0.1
+requests
+python-dotenv
 
 # Streamlit Components
-streamlit-option-menu>=0.3.13
-streamlit-extras>=0.5.0
+streamlit-option-menu
+streamlit-extras
 
 # AI Utilities
-scikit-learn>=1.5.1
+scikit-learn
 
 # File Utilities
 pathlib
 
 # Logging
-loguru>=0.7.2
+loguru

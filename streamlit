@@ -1,0 +1,10 @@
+import streamlit as st
+
+uploaded_file = st.file_uploader(
+    "Upload your file",
+    type=["mp4", "avi", "mov", "mkv", "jpg", "png", "jpeg", "pdf"]
+)
+
+if uploaded_file is not None:
+    st.success("File uploaded successfully!")
+    st.write(uploaded_file.name)
